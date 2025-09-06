@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>abug — scouting for Roblox 2006 (by Paskell Majorian)</title>
+  <style>
+    html,body{height:100%;background:linear-gradient(#cfe8ff,#e9f5ff);font-family: 'Trebuchet MS', Verdana, Arial, sans-serif;color:#222;margin:0}
+    .wrap{max-width:960px;margin:0 auto;padding:0}
+    .titlebar{display:flex;align-items:center;gap:12px;padding:8px 10px;border-bottom:3px solid #c7dff6;background:linear-gradient(#e8f4ff,#d8ecff);}
+    .logo{display:flex;gap:6px;align-items:center}
+    .brick{width:34px;height:22px;border-radius:3px;display:inline-block;position:relative;box-shadow:inset 0 -4px rgba(0,0,0,0.15)}
+    .brick:before{content:'';position:absolute;left:4px;top:2px;width:8px;height:8px;border-radius:2px;background:rgba(255,255,255,0.45);box-shadow:12px 0 0 rgba(255,255,255,0.45)}
+    .brick.red{background:#d63434}
+    .brick.yellow{background:#f4d03f}
+    .brick.blue{background:#2d7bd6}
+    h1{font-size:18px;margin:0}
+    .byline{font-size:12px;color:#335;border-left:1px dashed #aac;padding-left:10px;margin-left:6px}
+    .nav{background:#d0e4fb;padding:6px 10px;display:flex;gap:20px;border-bottom:2px solid #a9c7ec}
+    .nav a{font-size:13px;color:#124;text-decoration:none;font-weight:bold;padding:4px 6px}
+    .nav a.active{background:#fff;border:1px solid #a9c7ec;border-bottom:none;border-radius:3px 3px 0 0}
+
+    .content{padding:18px}
+    .panel{background:#fff;border:2px solid #d0e4fb;padding:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)}
+    .btn{display:inline-block;padding:8px 12px;border:2px solid #7aa7e6;background:linear-gradient(#f6fbff,#dfeeff);cursor:pointer;border-radius:4px;text-decoration:none;color:#123;font-weight:bold}
+    .retro{font-family:Georgia,'Times New Roman',serif;background:#fbfdff;border:1px solid #cfe2ff;padding:6px}
+    .tiny{font-size:11px;color:#334}
+    .marquee{background:#fff5e6;border:1px solid #ffdba3;padding:6px;margin-bottom:10px}
+    .credit{font-size:11px;color:#556;margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="titlebar">
+      <div class="logo">
+        <span class="brick red"></span>
+        <span class="brick yellow"></span>
+        <span class="brick blue"></span>
+      </div>
+      <div>
+        <h1>abug</h1>
+        <div class="byline">by Paskell Majorian — Classic Client Scout</div>
+      </div>
+      <div style="flex:1"></div>
+      <div class="tiny">circa 2006 vibes • last update: 2006-09-01</div>
+    </div>
+
+    <div class="nav">
+      <a href="#scanner" class="tablink active">Scanner</a>
+      <a href="#archives" class="tablink">Hand-Found Archives</a>
+    </div>
+
+    <div id="scanner" class="content tabpage" style="display:block">
+      <div class="panel">
+        <div class="marquee"><marquee behavior="scroll" scrollamount="4">abug is scouting archive servers for the classic Roblox 2006 client — nostalgia mode enabled</marquee></div>
+        <div class="row" style="margin-bottom:10px">
+          <div class="btn" id="scanBtn">Scan Now</div>
+        </div>
+        <div class="progress" style="height:16px;border:1px solid #a9c7ec;margin-bottom:6px"><div class="bar" id="bar" style="height:100%;width:0%;background:linear-gradient(90deg,#7fb8ff,#3a8fe9)"></div></div>
+        <div class="status tiny" id="status">Idle — ready to scan</div>
+        <div class="tiny" style="margin-top:6px">found on: <strong id="foundOn">-</strong></div>
+        <h3 class="tiny" style="margin-top:12px">Scanner Log</h3>
+        <div id="log" class="retro tiny" style="height:160px;overflow:auto;">// abug log initialized<br>// tip: old clients are rare — try searching multiple archives</div>
+        <div style="margin-top:12px">
+          <a id="downloadBtn" class="btn" style="display:none">Download Archive</a>
+        </div>
+        <div class="tiny" style="margin-top:12px">abug is a hobby project. Sources and downloads are handled directly by Paskell.</div>
+      </div>
+    </div>
+
+    <div id="archives" class="content tabpage" style="display:none">
+      <div class="panel">
+        <h2>Hand-Found Archives</h2>
+        <p class="tiny">These archives were manually added by Paskell. Downloads are provided as retro zips with classic style.</p>
+        <ul class="retro tiny">
+          <li>
+            <span>Roblox Client 2006 — preserved archive</span><br>
+            <a href="#" class="btn" style="margin-top:6px">Download ZIP</a>
+          </li>
+          <li style="margin-top:12px">
+            <span>Extra Tools Pack — legacy utilities</span><br>
+            <a href="#" class="btn" style="margin-top:6px">Download ZIP</a>
+          </li>
+        </ul>
+        <div class="credit">All archives are hand-collected and uploaded by Paskell Majorian.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const scanBtn=document.getElementById('scanBtn');
+    const bar=document.getElementById('bar');
+    const status=document.getElementById('status');
+    const log=document.getElementById('log');
+    const downloadBtn=document.getElementById('downloadBtn');
+    const foundOn=document.getElementById('foundOn');
+
+    function appendLog(text){
+      log.innerHTML += '<br>' + text;
+      log.scrollTop=log.scrollHeight;
+    }
+
+    scanBtn.addEventListener('click',async()=>{
+      scanBtn.style.pointerEvents='none';
+      status.textContent='Scanning archives...';
+      appendLog('// starting scan');
+      bar.style.width='0%';
+      foundOn.textContent='-';
+      downloadBtn.style.display='none';
+
+      for(let i=1;i<=100;i+=7){
+        await new Promise(r=>setTimeout(r,120));
+        bar.style.width=i+'%';
+        if(i%28===0) appendLog('// checked archive mirror: mirror'+(i/28));
+      }
+
+      const found=Math.random()>0.35;
+      if(found){
+        status.innerHTML='<span class="found">Found: Roblox Client (2006)</span>';
+        foundOn.textContent='archive server';
+        appendLog('// match signature detected');
+        downloadBtn.style.display='inline-block';
+        bar.style.width='100%';
+      }else{
+        status.textContent='Scan complete — nothing found.';
+        appendLog('// no matches — try other archives');
+        bar.style.width='100%';
+      }
+      scanBtn.style.pointerEvents='auto';
+    });
+
+    const tabs=document.querySelectorAll('.tablink');
+    const pages=document.querySelectorAll('.tabpage');
+    tabs.forEach(t=>{
+      t.addEventListener('click',e=>{
+        e.preventDefault();
+        tabs.forEach(x=>x.classList.remove('active'));
+        pages.forEach(p=>p.style.display='none');
+        t.classList.add('active');
+        const id=t.getAttribute('href');
+        document.querySelector(id).style.display='block';
+      });
+    });
+  </script>
+</body>
+</html>
